@@ -1,4 +1,7 @@
 ### Windows 11 Minimized
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E8M7215AWN)
+
+### Tutorial
 Read requirements section before continue.
 - First, you must download Windows 11 iso from Microsoft sites.
 - Clone this repositories into your computer.
