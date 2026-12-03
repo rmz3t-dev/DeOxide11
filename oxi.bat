@@ -47,7 +47,7 @@ if "%1" == "install" (
     call :WriteCommand "exit"
     call :DiskpartScriptRun
     call :Print "Installing windows edition %4..."
-    dism /Apply-Image /ImageFile:%3/sources/install.wim /Index:%4 /ApplyDir:R:\
+    dism /Apply-Image /ImageFile:%3\sources\install.wim /Index:%4 /ApplyDir:R:\
     call :Print "Installing windows bootloader..."
     bcdboot R:\Windows /s J: /f UEFI
     call :Print "Debloating windows apps..."
