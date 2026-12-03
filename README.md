@@ -1,4 +1,4 @@
-### Windows 11 Minimized
+### DeOxide 11
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E8M7215AWN)
 
 ### Tutorial
