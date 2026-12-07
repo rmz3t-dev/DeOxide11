@@ -1,26 +1,45 @@
 delete() {
     # Windows HOME
-    wimupdate win11iso/sources/install.wim 1 --command="delete --force --recursive '$1'"
+    rm -r "win11iso/sources/install_1$1"
     # Windows PRO
-    wimupdate win11iso/sources/install.wim 6 --command="delete --recursive '$1'"
+    rm -r "win11iso/sources/install_2$1"
 }
 
 modification() {
     # Modify ISO here
     delete "/Program Files (x86)/Microsoft"
-    delete "/Program Files/WindowsApps/Microsoft.MicrosoftOfficeHub_19.2506.56051.0_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.MicrosoftSolitaireCollection_4.25.4290.0_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.GamingApp_2605.900.13.0_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.WindowsStore_22506.1400.2.0_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.Paint_11.2601.440.0_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.ZuneMusic_11.2512.10.0_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.XboxGamingOverlay_7.325.7221.0_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.StorePurchaseApp_22509.1400.2.0_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.XboxIdentityProvider_12.130.2510.6003_x64__8wekyb3d8bbwe"
-    delete "/Program Files/WindowsApps/Microsoft.Xbox.TCUI_1.23.28005.0_x64__8wekyb3d8bbwe"
-    delete "/Windows/WinSxS/amd64_microsoft-windows-onedrive-setup_31bf3856ad364e35_10.0.26100.8521_none_c0f94796d61d5d64"
-    delete "/Windows/assembly/NativeImages_v4.0.30319_32"
-    delete "/Windows/assembly/NativeImages_v4.0.30319_64"
+    delete "/Program Files (x86)/Internet Explorer"
+    delete "/Program Files (x86)/Windows Mail"
+    delete "/Program Files (x86)/Windows Media Player"
+    delete "/Program Files (x86)/Windows NT"
+    delete "/Program Files (x86)/Windows Photo Viewer"
+    delete "/Program Files/Internet Explorer"
+    delete "/Program Files/Windows Mail"
+    delete "/Program Files/Windows Media Player"
+    delete "/Program Files/Windows NT"
+    delete "/Program Files/Windows Photo Viewer"
+    delete "/Program Files/WindowsApps/Microsoft.MicrosoftOfficeHub*"
+    delete "/Program Files/WindowsApps/Microsoft.GamingApp*"
+    delete "/Program Files/WindowsApps/Microsoft.WindowsStore*"
+    delete "/Program Files/WindowsApps/Microsoft.WindowsFeedbackHub*"
+    delete "/Program Files/WindowsApps/Microsoft.MicrosoftSolitaireCollection*"
+    delete "/Program Files/WindowsApps/Microsoft.StorePurchaseApp*"
+    delete "/Program Files/WindowsApps/Microsoft.Paint*"
+    delete "/Program Files/WindowsApps/Microsoft.ZuneMusic*"
+    delete "/Program Files/WindowsApps/Microsoft.Windows.Photos*"
+    delete "/Program Files/WindowsApps/Microsoft.Xbox*"
+    delete "/Program Files/WindowsApps/Microsoft.SecHealthUI*"
+    delete "/Program Files/WindowsApps/Microsoft.GetHelp*"
+    delete "/Program Files/WindowsApps/Microsoft.Outlook*"
+    delete "/Program Files/WindowsApps/Microsoft.YourPhone*"
+    delete "/Program Files/WindowsApps/Microsoft.Bing*"
+    delete "/Program Files/WindowsApps/Clipchamp*"
+    delete "/Windows/WinSxS/Backup"
+    delete "/Windows/WinSxS/amd64_microsoft-windows-onedrive-setup*"
+    delete "/Windows/WinSxS/amd64_microsoft-windows-senseclient*"
+    delete "/Windows/WinSxS/amd64_dual_helloface*"
+    delete "/Windows/assembly/NativeImages*"
+    delete "/Windows/assembly/NativeImages*"
 }
 
 if [ "$(whoami)" != "root" ]; then
@@ -48,6 +67,12 @@ wimmountrw win11iso/sources/boot.wim 2 win11iso/sources/boot
 printf "cd Console\ned QuickEdit\n0\nq\ny\n" | chntpw -e win11iso/sources/boot/Windows/System32/config/DEFAULT
 wimunmount --commit win11iso/sources/boot
 rm -rf "win11iso/sources/boot"
+mkdir win11iso/sources/install_1 win11iso/sources/install_2
+winmountrw win11iso/sources/install.wim 1 win11iso/sources/install_1
+winmountrw win11iso/sources/install.wim 6 win11iso/sources/install_2
 modification
+winunmount --commit win11iso/sources/install_1
+winunmount --commit win11iso/sources/install_2
+rm -r "win11iso/sources/install_1" "win11iso/sources/install_2"
 genisoimage -iso-level 4 -allow-limited-size -b efi/microsoft/boot/efisys.bin -o "DeOxide11_Client_x64_26H2.iso" win11iso
 rm -r "win11iso"

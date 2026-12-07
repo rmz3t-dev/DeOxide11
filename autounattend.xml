@@ -42,6 +42,7 @@
 				<HideEULAPage>true</HideEULAPage>
 				<HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
 				<HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+				<SkipMachineOOBE>true</SkipMachineOOBE>
 			</OOBE>
 		</component>
 	</settings>
